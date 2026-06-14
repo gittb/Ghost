@@ -1,0 +1,36 @@
+# Ghost — plugin-drafted, human-reviewed (removed invalid `modalities: {vision: true}`).
+# bringup: compose-pull via an eval-CONSTRUCTED compose (ghost:5 + mysql:8). Self-setup at /ghost
+# (owner created in-flow, no seeded creds). blocker: multi-service-db (needs MySQL alongside).
+up:
+  url: http://localhost:2368
+  health: /ghost/
+  ready_timeout_s: 420
+journeys:
+  - name: first-run-owner-setup
+    goal: >
+      A brand-new owner opens the Ghost admin at /ghost for the first time and completes the
+      first-run setup: site title, their name, an email, and a password to create the owner
+      account, then finishes and lands in the admin.
+    success: >
+      The Ghost admin dashboard is shown for the new owner — the left admin nav (Posts, Pages,
+      Members, Settings) is visible and the owner is signed in, not the setup form.
+  - name: write-and-publish-post
+    goal: >
+      The signed-in owner (after first-run setup) creates a new post in the editor, gives it a
+      title and a line or two of body, and publishes it.
+    success: >
+      A publish confirmation is visible — the editor shows the post as Published (a "Published"
+      status or a "Boom! It's out there." confirmation), not a draft.
+  - name: published-post-on-site
+    goal: >
+      A brand-new owner sets up Ghost, publishes a post, then views the public site homepage to
+      confirm it is live to readers.
+    success: >
+      The public Ghost homepage renders and shows the newly published post's title in the list of
+      articles (the front-end blog, not the admin).
+  - name: change-site-title
+    goal: >
+      The signed-in owner opens admin Settings and changes the site title to a new value, then saves.
+    success: >
+      The Settings screen shows the updated site title saved (a save confirmation and the new value
+      reflected in the title field), not the old value.
